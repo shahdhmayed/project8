@@ -1,0 +1,521 @@
+ import React from "react";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  Phone,
+  Github,
+  Linkedin,
+  ExternalLink,
+  GraduationCap,
+  Briefcase,
+  Layers,
+  Star,
+  Sparkles,
+  Rocket,
+  Trophy,
+  CheckCircle,
+} from "lucide-react";
+
+/**
+ * Single-file React portfolio built with Tailwind CSS + Framer Motion + Lucide icons.
+ *
+ * How to use:
+ * - Drop this file into a React/Vite project that has Tailwind configured.
+ * - Exported as the default component, so you can render <Portfolio /> in App.jsx.
+ * - Update the `LINKS` section and any placeholder URLs.
+ */
+
+const LINKS = {
+  email: "shahdhmayedd@gmail.com",
+  phone: "+201055174228",
+  linkedin: "#", // TODO: add your LinkedIn URL
+  github: "#", // TODO: add your GitHub URL
+  portfolio: "#", // TODO: add your hosted portfolio URL (when deployed)
+};
+
+const skills = {
+  Frontend: [
+    "HTML5",
+    "CSS3",
+    "JavaScript (ES6+)",
+    "React.js",
+    "Bootstrap",
+    "Tailwind CSS",
+    "jQuery",
+    "Responsive Design",
+  ],
+  Backend: ["Node.js", "Express.js", "PHP", "Laravel", "RESTful APIs"],
+  Databases: ["MySQL", "MongoDB", "Database Design", "SQL Queries"],
+  Tools: ["Git", "GitHub", "GitLab", "VS Code", "Postman", "npm"],
+  Concepts: ["Auth (JWT/Session)", "JSON", "AJAX", "API Integration"],
+  Languages: ["English (B2)", "Arabic (Native)"]
+};
+
+const experiences = [
+  {
+    org: "NTI",
+    role: "Web Developer Trainee",
+    mode: "Remote",
+    period: "July 2025 – Present",
+    bullets: [
+      "Built and maintained dynamic apps with HTML, CSS, JavaScript, PHP, Laravel",
+      "Integrated backend APIs; improved debugging and optimization skills",
+      "Shipped responsive interfaces and reusable components",
+    ],
+  },
+  {
+    org: "DEPI",
+    role: "Web Developer Trainee",
+    mode: "Remote",
+    period: "Oct 2024 – June 2025",
+    bullets: [
+      "Focused on backend with PHP/Laravel for dynamic applications",
+      "Developed responsive UIs with cross‑browser compatibility",
+    ],
+  },
+  {
+    org: "Outlier",
+    role: "Web Developer Trainee",
+    mode: "Remote",
+    period: "Sept 2024 – May 2025",
+    bullets: [
+      "Practiced Node.js, Express, and database integration",
+      "Delivered mini full‑stack projects and team assignments",
+    ],
+  },
+  {
+    org: "EGAS",
+    role: "Web Developer Trainee",
+    mode: "On‑site",
+    period: "Aug 2024 – Feb 2025",
+    bullets: [
+      "Participated in code reviews and quality improvements",
+      "Built interactive UI features in React/Vue and JavaScript",
+      "Assisted with auth and security features",
+    ],
+  },
+];
+
+const projects = [
+  {
+    title: "Task Management Web App",
+    stack: ["React", "Node.js", "Express", "MySQL", "JWT"],
+    desc:
+      "Full‑stack task manager with authentication, CRUD operations, and task filtering.",
+    link: "#",
+  },
+  {
+    title: "Online Book Store",
+    stack: ["Laravel", "MySQL", "Blade/Tailwind"],
+    desc:
+      "E‑commerce bookstore with product catalog, cart, and user authentication.",
+    link: "#",
+  },
+  {
+    title: "Online Learning Platform",
+    stack: ["React", "Node.js", "Express", "MongoDB"],
+    desc:
+      "Web‑based e‑learning platform for course enrollment and progress tracking.",
+    link: "#",
+  },
+  {
+    title: "Restaurant Reservation System",
+    stack: ["Laravel", "MySQL", "Tailwind"],
+    desc:
+      "Online table booking with confirmations and admin management.",
+    link: "#",
+  },
+];
+
+const certifications = [
+  { issuer: "NTI", name: "Full Stack Web Development", year: "2025" },
+  { issuer: "DEPI", name: "Full Stack Web Development", year: "2024" },
+  { issuer: "Outlier", name: "Full Stack Fundamentals", year: "2025" },
+  { issuer: "EGAS", name: "Full Stack Development Training", year: "2023" },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Shahd demonstrated excellent problem‑solving skills and a keen eye for detail during our code reviews.",
+    author: "Mentor at EGAS",
+  },
+  {
+    quote:
+      "Her ability to integrate front‑end and back‑end components seamlessly was impressive in team projects.",
+    author: "Trainer at Outlier",
+  },
+];
+
+const Feature = ({ icon: Icon, title, children }) => (
+  <div className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
+      <Icon className="h-6 w-6" />
+    </div>
+    <div>
+      <h4 className="text-lg font-semibold">{title}</h4>
+      <p className="text-sm/6 text-white/80">{children}</p>
+    </div>
+  </div>
+);
+
+const Section = ({ id, title, icon: Icon, children, kicker }) => (
+  <section id={id} className="scroll-mt-24 py-16">
+    <div className="mx-auto max-w-6xl px-4">
+      <div className="mb-8 flex items-center gap-3">
+        <div className="rounded-xl bg-white/10 p-2">
+          <Icon className="h-5 w-5" />
+        </div>
+        <div>
+          {kicker && (
+            <p className="text-xs uppercase tracking-widest text-white/70">{kicker}</p>
+          )}
+          <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
+        </div>
+      </div>
+      {children}
+    </div>
+  </section>
+);
+
+const Tag = ({ children }) => (
+  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/90">
+    {children}
+  </span>
+);
+
+const Card = ({ children, className = "" }) => (
+  <div className={`rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur ${className}`}>
+    {children}
+  </div>
+);
+
+const Hero = () => (
+  <div className="relative overflow-hidden bg-gradient-to-b from-indigo-600/30 via-sky-500/20 to-transparent">
+    <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40rem_20rem_at_top,rgba(99,102,241,.25),transparent)]" />
+    <div className="mx-auto max-w-6xl px-4 pb-20 pt-28">
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="mb-3 text-sm uppercase tracking-[0.25em] text-white/80"
+      >
+        Shahd Adel Hmayed
+      </motion.p>
+      <motion.h1
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.05 }}
+        className="text-3xl font-extrabold sm:text-5xl"
+      >
+        Computer & AI Student · Entry‑Level Web Developer
+      </motion.h1>
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+        className="mt-5 max-w-3xl text-white/85"
+      >
+        Passionate about building innovative, user‑friendly web applications with modern
+        stacks. Let’s connect and explore opportunities to collaborate on exciting tech projects.
+      </motion.p>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${LINKS.email}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm hover:bg-white/20">
+          <Mail className="h-4 w-4" /> Email
+        </a>
+        <a href={`tel:${LINKS.phone}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm hover:bg-white/20">
+          <Phone className="h-4 w-4" /> Call
+        </a>
+        <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm hover:bg-white/20">
+          <Linkedin className="h-4 w-4" /> LinkedIn
+        </a>
+        <a href={LINKS.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm hover:bg-white/20">
+          <Github className="h-4 w-4" /> GitHub
+        </a>
+        <a href={LINKS.portfolio} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-sm hover:bg-emerald-500/20">
+          <ExternalLink className="h-4 w-4" /> Live Portfolio
+        </a>
+      </div>
+    </div>
+  </div>
+);
+
+const WhyChooseMe = () => (
+  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <Feature icon={Layers} title="Technical Proficiency">
+      Proficient across React, Node.js, Laravel, MySQL, and MongoDB to ship reliable, scalable features.
+    </Feature>
+    <Feature icon={Star} title="Problem‑Solving">
+      Experienced in debugging, performance tuning, and security‑minded implementations.
+    </Feature>
+    <Feature icon={Rocket} title="Adaptability & Agility">
+      Continuously learning modern frameworks (e.g., React) and best practices—comfortable remote or on‑site.
+    </Feature>
+    <Feature icon={Sparkles} title="Collaborative Approach">
+      Strong communication, teamwork, and Agile/Scrum skills for effective, inclusive delivery.
+    </Feature>
+    <Feature icon={CheckCircle} title="Proven Experience">
+      Multiple trainee roles and projects: from task management apps to e‑learning platforms.
+    </Feature>
+  </div>
+);
+
+const USP = () => (
+  <div className="grid gap-4 md:grid-cols-3">
+    <Card>
+      <h4 className="mb-2 text-lg font-semibold">Practical Full‑Stack Expertise</h4>
+      <p className="text-sm text-white/80">React · Laravel · Node.js · MySQL</p>
+    </Card>
+    <Card>
+      <h4 className="mb-2 text-lg font-semibold">Rapid Adaptability</h4>
+      <p className="text-sm text-white/80">Quickly master new frameworks & tools to stay ahead.</p>
+    </Card>
+    <Card>
+      <h4 className="mb-2 text-lg font-semibold">Passionate & Creative</h4>
+      <p className="text-sm text-white/80">Warm, team‑oriented mindset that fuels innovative solutions.</p>
+    </Card>
+  </div>
+);
+
+const Education = () => (
+  <Card>
+    <div className="flex items-start gap-4">
+      <div className="rounded-xl bg-white/10 p-3"><GraduationCap className="h-6 w-6" /></div>
+      <div>
+        <h4 className="text-xl font-semibold">Damietta University</h4>
+        <p className="text-white/80">Bachelor of Computers and Artificial Intelligence</p>
+        <p className="text-white/70">GPA: 3.15 · Sept 2023 – June 2027</p>
+        <p className="mt-3 text-sm text-white/80 max-w-3xl">
+          A strong theoretical CS & AI foundation that complements practical web development skills for a holistic view of technology.
+        </p>
+      </div>
+    </div>
+  </Card>
+);
+
+const Skills = () => (
+  <div className="grid gap-6 md:grid-cols-2">
+    {Object.entries(skills).map(([group, list]) => (
+      <Card key={group}>
+        <h4 className="mb-3 text-lg font-semibold">{group}</h4>
+        <div className="flex flex-wrap gap-2">
+          {list.map((s) => (
+            <Tag key={s}>{s}</Tag>
+          ))}
+        </div>
+      </Card>
+    ))}
+  </div>
+);
+
+const Experience = () => (
+  <div className="grid gap-4">
+    {experiences.map((exp) => (
+      <Card key={exp.org}>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h4 className="text-lg font-semibold">{exp.role} — {exp.org}</h4>
+            <p className="text-white/70">{exp.mode}</p>
+          </div>
+          <p className="text-white/60">{exp.period}</p>
+        </div>
+        <ul className="mt-3 grid list-disc gap-2 pl-5 text-sm text-white/85">
+          {exp.bullets.map((b, i) => (
+            <li key={i}>{b}</li>
+          ))}
+        </ul>
+      </Card>
+    ))}
+  </div>
+);
+
+const Projects = () => (
+  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((p) => (
+      <Card key={p.title}>
+        <h4 className="text-lg font-semibold">{p.title}</h4>
+        <p className="mt-2 text-sm text-white/80">{p.desc}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {p.stack.map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </div>
+        <div className="mt-4">
+          <a
+            href={p.link}
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <ExternalLink className="h-3.5 w-3.5" /> View project
+          </a>
+        </div>
+      </Card>
+    ))}
+  </div>
+);
+
+const Certifications = () => (
+  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {certifications.map((c) => (
+      <Card key={c.issuer}>
+        <div className="flex items-center gap-3">
+          <div className="rounded-lg bg-white/10 p-2"><Trophy className="h-5 w-5" /></div>
+          <div>
+            <p className="font-medium">{c.issuer}</p>
+            <p className="text-sm text-white/80">{c.name}</p>
+            <p className="text-xs text-white/60">{c.year}</p>
+          </div>
+        </div>
+      </Card>
+    ))}
+  </div>
+);
+
+const Testimonials = () => (
+  <div className="grid gap-4 md:grid-cols-2">
+    {testimonials.map((t, i) => (
+      <Card key={i}>
+        <p className="text-[15px] text-white/90">“{t.quote}”</p>
+        <p className="mt-3 text-sm text-white/70">— {t.author}</p>
+      </Card>
+    ))}
+  </div>
+);
+
+const Footer = () => (
+  <footer className="border-t border-white/10">
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-white/70">© {new Date().getFullYear()} Shahd Adel Hmayed</p>
+        <div className="flex flex-wrap gap-3">
+          <a href={`mailto:${LINKS.email}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20">
+            <Mail className="h-3.5 w-3.5" /> {LINKS.email}
+          </a>
+          <a href={`tel:${LINKS.phone}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20">
+            <Phone className="h-3.5 w-3.5" /> {LINKS.phone}
+          </a>
+          <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20">
+            <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+          </a>
+          <a href={LINKS.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20">
+            <Github className="h-3.5 w-3.5" /> GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+);
+
+export default function Portfolio() {
+  return (
+    <div className="min-h-screen bg-slate-950 text-white">
+      {/* Sticky nav */}
+      <div className="sticky top-0 z-40 w-full border-b border-white/10 bg-slate-950/70 backdrop-blur supports-[backdrop-filter]:bg-slate-950/60">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <a href="#top" className="font-semibold tracking-wide">Shahd • Portfolio</a>
+          <nav className="hidden gap-4 text-sm sm:flex">
+            <a className="hover:text-white/80" href="#about">About</a>
+            <a className="hover:text-white/80" href="#why">Why Me</a>
+            <a className="hover:text-white/80" href="#usp">Value</a>
+            <a className="hover:text-white/80" href="#education">Education</a>
+            <a className="hover:text-white/80" href="#skills">Skills</a>
+            <a className="hover:text-white/80" href="#experience">Experience</a>
+            <a className="hover:text-white/80" href="#projects">Projects</a>
+            <a className="hover:text-white/80" href="#certs">Certifications</a>
+            <a className="hover:text-white/80" href="#testimonials">Testimonials</a>
+            <a className="hover:text-white/80" href="#contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+
+      <a id="top" />
+      <Hero />
+
+      <main>
+        <Section id="about" title="About Shahd Adel Hmayed" icon={Briefcase} kicker="Overview">
+          <div className="grid gap-6 md:grid-cols-3">
+            <Card className="md:col-span-2">
+              <p className="text-white/85">
+                I’m a dedicated Computer and AI student at Damietta University, Egypt, pursuing an entry‑level Web Developer role.
+                My expertise spans HTML, CSS, JavaScript, and Laravel, with a focus on responsive, dynamic applications. I thrive in
+                collaborative settings and continuously learn modern frameworks like React to deliver high‑quality solutions.
+              </p>
+            </Card>
+            <Card>
+              <ul className="grid gap-2 text-sm text-white/85">
+                <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4" /> Based in Egypt</li>
+                <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4" /> Open to internships & junior roles</li>
+                <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4" /> Remote or on‑site</li>
+              </ul>
+            </Card>
+          </div>
+        </Section>
+
+        <Section id="why" title="Why Choose Me?" icon={Star}>
+          <WhyChooseMe />
+        </Section>
+
+        <Section id="usp" title="My Unique Value Proposition" icon={Sparkles}>
+          <USP />
+        </Section>
+
+        <Section id="education" title="Education & Academic Journey" icon={GraduationCap}>
+          <Education />
+        </Section>
+
+        <Section id="skills" title="Key Skills & Competencies" icon={Layers}>
+          <Skills />
+        </Section>
+
+        <Section id="experience" title="Hands‑On Training & Experience" icon={Briefcase}>
+          <Experience />
+        </Section>
+
+        <Section id="projects" title="Showcase: Featured Projects" icon={Rocket}>
+          <Projects />
+        </Section>
+
+        <Section id="certs" title="Certifications & Achievements" icon={Trophy}>
+          <Certifications />
+        </Section>
+
+        <Section id="testimonials" title="Building My Reputation" icon={Star} kicker="Feedback & Testimonials">
+          <Testimonials />
+        </Section>
+
+        <Section id="contact" title="Let's Connect & Collaborate!" icon={Mail}>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card>
+              <p className="text-sm text-white/85">
+                Thank you for exploring my portfolio! I’m excited to contribute my skills and grow as a web developer.
+                If my background aligns with your needs, let’s connect.
+              </p>
+            </Card>
+            <Card>
+              <div className="flex flex-col gap-2 text-sm">
+                <a href={`mailto:${LINKS.email}`} className="inline-flex items-center gap-2 hover:underline">
+                  <Mail className="h-4 w-4" /> {LINKS.email}
+                </a>
+                <a href={`tel:${LINKS.phone}`} className="inline-flex items-center gap-2 hover:underline">
+                  <Phone className="h-4 w-4" /> {LINKS.phone}
+                </a>
+                <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline">
+                  <Linkedin className="h-4 w-4" /> LinkedIn
+                </a>
+                <a href={LINKS.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline">
+                  <Github className="h-4 w-4" /> GitHub
+                </a>
+              </div>
+            </Card>
+            <Card>
+              <p className="text-sm text-white/80">Ready to discuss how I can add value to your projects. Looking forward to hearing from you!</p>
+            </Card>
+          </div>
+        </Section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
